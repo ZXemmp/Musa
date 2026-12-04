@@ -54,6 +54,16 @@ interface MuseoDao {
     @Query("DELETE FROM rutas WHERE userId = :userId AND id = :routeId")
     suspend fun deleteRoute(userId: Long, routeId: Long)
 
+    // FOTOS DE OBRAS (cámara)
+    @Query("SELECT * FROM fotos WHERE userId = :userId AND obraId = :obraId ORDER BY createdAt DESC")
+    fun observePhotos(userId: Long, obraId: Int): Flow<List<FotoEntity>>
+
+    @Insert
+    suspend fun addPhoto(foto: FotoEntity): Long
+
+    @Query("DELETE FROM fotos WHERE userId = :userId AND id = :fotoId")
+    suspend fun deletePhoto(userId: Long, fotoId: Long)
+
     @Query("SELECT * FROM usuarios WHERE username = :username AND password = :password LIMIT 1")
     suspend fun findUser(username: String, password: String): UserEntity?
 

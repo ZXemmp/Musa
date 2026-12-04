@@ -67,6 +67,12 @@ fun LoginScreen(
                 Text(if (creating) "Ya tengo una cuenta" else "Crear nuevo usuario")
             }
             OutlinedButton(onClick = onGuest, modifier = Modifier.fillMaxWidth()) { Text("Ingresar como invitado") }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                "Usuarios de prueba: ana / ana123 · carlos / carlos123 · usuario / usuario",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
